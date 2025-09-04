@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Business Plan | Pragma – Vista Inversores</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🅿️</text></svg>">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js + Annotation -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@1.4.0/dist/chartjs-plugin-annotation.min.js"></script>
+
+  <!-- Anime.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+  <style>
+    :root{
+      --fuchsia: #c026d3;
+      --violet-700: #6d28d9;
+      --slate-50: #f8fafc;
+      --slate-100:#f1f5f9;
+      --slate-200:#e2e8f0;
+      --slate-600:#475569;
+      --green-600:#16a34a;
+      --red-600:#dc2626;
+      --blue-600:#2563eb;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:var(--slate-50)}
+    .sidebar-item{transition:all .2s ease-in-out;font-weight:500}
+    .sidebar-item:not(.active):hover{transform:translateX(5px);filter:brightness(95%)}
+    .sidebar-item.active{font-weight:700;box-shadow:3px 0 0 0 inset}
+    .card{
+      background:#fff;border-radius:1rem;border:1px solid var(--slate-200);
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 4px 6px -1px rgb(0 0 0 / .04), 0 2px 4px -2px rgb(0 0 0 / .03)
+    }
+    .card-hover:hover{transform:translateY(-8px);box-shadow:0 20px 25px -5px rgb(0 0 0 / .08), 0 8px 10px -6px rgb(0 0 0 / .04)}
+    main section{display:none}
+    main section.active{display:block}
+    .animated-content>*{opacity:0}
+    .keyword-highlight{font-weight:700;color:var(--fuchsia)}
+    .clickable-pulse{animation:pulse-effect 2.5s infinite;cursor:pointer}
+    @keyframes pulse-effect{
+      0%{box-shadow:0 0 0 0 rgba(192, 38, 211, .5)}
+      70%{box-shadow:0 0 0 10px rgba(192, 38, 211, 0)}
+      100%{box-shadow:0 0 0 0 rgba(192, 38, 211, 0)}
+    }
+    /* Acordeón de riesgos */
+    .risk-details{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.25,1,.5,1)}
+    .risk-card.open .risk-details{max-height:500px}
+    .risk-card.open .risk-arrow{transform:rotate(90deg)}
+    .risk-arrow{transition:transform .3s ease}
+    /* Modal */
+    .modal{transition:opacity .3s ease}
+    .modal-panel{transition:transform .3s ease, opacity .3s ease}
+    /* DAFO hover */
+    .dafo-card{transition:transform .6s ease, box-shadow .6s ease}
+    .dafo-card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 25px 50px -12px rgb(0 0 0 / .15)}
+    /* Timeline clickable */
+    .timeline-item{transition:background-color .3s ease;cursor:pointer}
+    .timeline-item:hover{background:#fcf4ff}
+    /* Tooltips/glosario */
+    .gloss{border-bottom:1px dotted currentColor;cursor:pointer}
+    .tooltip{
+      position:absolute;background:#111827;color:#fff;font-size:.75rem;line-height:1.25rem;
+      padding:.5rem .75rem;border-radius:.5rem;transform:translateY(10px);opacity:0;pointer-events:none;
+      transition:opacity .2s ease, transform .2s ease;z-index:40;max-width:280px
+    }
+    .tooltip.show{opacity:1;transform:translateY(0)}
+    .info-badge{
+      display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:600;
+      color:#6b21a8;background:#f5d0fe;border:1px solid #f0abfc;border-radius:999px;padding:.25rem .6rem
+    }
+    /* No overlap tags in small screens */
+    .stat-chip{white-space:nowrap}
+    /* Table scroll */
+    .table-scroll{overflow:auto}
+    /* Small badges */
+    .tag{font-size:.70rem;padding:.15rem .4rem;border-radius:.4rem}
+  </style>
+</head>
+<body class="text-gray-900 antialiased">
+
+  <div class="flex h-screen bg-slate-50">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white/95 backdrop-blur-lg border-r border-gray-200 text-gray-800 flex-col fixed h-full z-20 hidden md:flex">
+      <div class="h-20 flex items-center justify-center border-b border-gray-200">
+        <h1 class="text-3xl font-extrabold tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-amber-400 via-orange-500 to-violet-600">PRAGMA</h1>
+      </div>
+      <nav id="sidebar-nav" class="flex-1 px-3 py-4 overflow-y-auto">
+        <ul class="space-y-2">
+          <li><a href="#resumen" data-section="resumen" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">💡</span><span>Resumen Ejecutivo</span></a></li>
+          <li><a href="#producto" data-section="producto" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">🚀</span><span>Producto y Tecnología</span></a></li>
+          <li><a href="#mercado" data-section="mercado" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">🎯</span><span>Mercado y Competencia</span></a></li>
+          <li><a href="#roadmap" data-section="roadmap" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">🗺️</span><span>Hoja de Ruta</span></a></li>
+          <li><a href="#precios" data-section="precios" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">💰</span><span>Precios y ROI</span></a></li>
+          <li><a href="#gastos-proyecciones" data-section="gastos-proyecciones" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">📈</span><span>Finanzas e Indicadores</span></a></li>
+          <li><a href="#operativo" data-section="operativo" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">⚙️</span><span>Modelo Operativo</span></a></li>
+          <li><a href="#legal" data-section="legal" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">⚖️</span><span>Legal y Etapas</span></a></li>
+          <li><a href="#equipo" data-section="equipo" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">👥</span><span>Equipo y Gobierno</span></a></li>
+          <li><a href="#riesgos" data-section="riesgos" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">🛡️</span><span>Gestión de Riesgos</span></a></li>
+          <li><a href="#fuentes" data-section="fuentes" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">📚</span><span>Fuentes y Metodología</span></a></li>
+          <li><a href="#financiacion" data-section="financiacion" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">💳</span><span>Financiación y BE</span></a></li>
+          <li><a href="#contacto" data-section="contacto" class="sidebar-item flex items-center p-3 rounded-lg"><span class="w-5 h-5 mr-3">✉️</span><span>Contacto</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="ml-0 md:ml-64 flex-1 overflow-y-auto p-4 sm:p-8 lg:p-12">
+      <section id="resumen"></section>
+      <section id="producto"></section>
+      <section id="mercado"></section>
+      <section id="roadmap"></section>
+      <section id="precios"></section>
+      <section id="gastos-proyecciones"></section>
+      <section id="operativo"></section>
+      <section id="legal"></section>
+      <section id="equipo"></section>
+      <section id="riesgos"></section>
+      <section id="fuentes"></section>
+      <section id="financiacion"></section>
+      <section id="contacto"></section>
+    </main>
+  </div>
+
+  <!-- Modal reutilizable -->
+  <div id="generic-modal" class="modal fixed inset-0 z-30 hidden items-center justify-center p-4">
+    <div id="generic-modal-overlay" class="absolute inset-0 bg-black/50"></div>
+    <div id="generic-modal-panel" class="modal-panel relative card w-full max-w-xl transform opacity-0 scale-95">
+      <button class="modal-close-btn absolute top-4 right-5 text-gray-400 hover:text-gray-600 text-3xl">&times;</button>
+      <div class="p-8">
+        <h3 id="modal-title" class="text-2xl font-bold mb-4 text-fuchsia-800"></h3>
+        <div id="modal-description" class="text-gray-700 leading-relaxed"></div>
+        <div id="modal-extra" class="mt-6 text-sm bg-slate-50 p-3 rounded-lg border hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooltip container -->
+  <div id="tooltip" class="tooltip"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // State
+      const state = {
+        // Datos reales citables
+        companiesES_CNAE7111: 19166, // Empresas CNAE 7111 España (eInforma, 2023)
+        revenueByCCAA: { // Distribución facturación por CCAA (eInforma – magnitudes totales presentadas allí)
+          Madrid: 650710546,
+          Cataluna: 564690918,
+          Andalucia: 198003283,
+          CV: 141577690,
+          Canarias: 130005377,
+          PVasco: 109380740,
+          Resto: 336055610
+        },
+        // Asunciones ajustables para cálculos
+        avgARPAyear: 1200, // ARPA anual estimada por estudio (ajustable)
+        catalunaFocusShare: null, // se calculará desde revenueByCCAA
+
+        // Retribución CEO: solicitado 1.700€ netos/mes durante 24m
+        ceoNetMonthly: 1700,
+        assumedIRPFRate: 0.13,   // hipótesis conservadora
+        employeeSSRate: 0.0635,  // aprox. cotización trabajador
+        employerSSRate: 0.30,    // aprox. coste empresa
+
+        // Finanzas y costes (valores base, ceoTotal se recalcula con la retribución neta)
+        opexY1: { // costes fijos mensuales año 1
+          ceoTotal: 0,    // se fija abajo en función del neto
+          marketing: 800,
+          talentoExterno: 1000,
+          gestoriaCuotas: 500,
+          stack: 300,
+          otros: 200
+        },
+        opexY2: { // año 2 escala prudente
+          ceoTotal: 0,    // se fija abajo en función del neto
+          marketing: 1200,
+          talentoExterno: 2200, // refuerzo documental y growth
+          gestoriaCuotas: 600,
+          stack: 450,
+          otros: 300
+        },
+        variableCostRate: 0.08, // pagos + infra (Stripe + APIs) conservador 8%
+        // supuestos comerciales
+        churnMonthly: 0.02, // 2%/mes conservador para micro-SMB
+        didacticMode: true
+      };
+
+      // Cálculo porcentaje Cataluña en la distribución (aprox. por facturación sectorial)
+      {
+        const v = state.revenueByCCAA;
+        const total = Object.values(v).reduce((a,b)=>a+b,0);
+        state.catalunaFocusShare = v.Cataluna / total; // ~26.5%
+      }
+
+      // Derivar bruto y coste total empresa desde neto solicitado
+      {
+        const net = state.ceoNetMonthly;
+        const netFactor = 1 - state.employeeSSRate - state.assumedIRPFRate; // Net = Gross*(1 - SS - IRPF)
+        const ceoGrossMonthly = net / netFactor;
+        const ceoGrossAnnual = ceoGrossMonthly * 12;
+        const ceoEmployerTotalMonthly = ceoGrossMonthly * (1 + state.employerSSRate); // coste total empresa
+
+        state.ceoGrossMonthly = Math.round(ceoGrossMonthly);
+        state.ceoGrossAnnual = Math.round(ceoGrossAnnual);
+        state.ceoEmployerTotalMonthly = Math.round(ceoEmployerTotalMonthly);
+
+        // Aplicar a OPEX Y1 / Y2
+        state.opexY1.ceoTotal = state.ceoEmployerTotalMonthly;
+        state.opexY2.ceoTotal = state.ceoEmployerTotalMonthly;
+      }
+
+      // MRR objetivo ajustado a ARR ~100k€ (24m) => MRR ≈ 8.3k en M24
+      function generateMRRSeries(start=300, end=8300, months=24){
+        const step = (end - start) / (months - 1);
+        return Array.from({length: months}, (_,i)=> Math.round(start + i*step));
+      }
+      state.mrr = generateMRRSeries(300, 8300, 24);
+
+      const sidebarLinks = document.querySelectorAll('#sidebar-nav a.sidebar-item');
+      const sections = document.querySelectorAll('main > section');
+      const mainContent = document.querySelector('main');
+      const initializers = {};
+      const charts = {};
+      const $ = (sel, root=document) => root.querySelector(sel);
+
+      // Tooltip simple (glosario y ayudas)
+      const tooltip = $('#tooltip');
+      function showTooltip(text, x, y){
+        tooltip.textContent = text;
+        tooltip.style.left = `${x + 12}px`;
+        tooltip.style.top = `${y + 12}px`;
+        tooltip.classList.add('show');
+      }
+      function hideTooltip(){ tooltip.classList.remove('show'); }
+      document.addEventListener('mousemove', (e)=>{
+        if(tooltip.classList.contains('show')){
+          tooltip.style.left = `${e.pageX + 12}px`;
+          tooltip.style.top = `${e.pageY + 12}px`;
+        }
+      });
+
+      function gloss(tag, text){
+        return `<span class="gloss text-fuchsia-700" data-gloss="${text.replace(/"/g,'&quot;')}">${tag}</span>`;
+      }
+
+      // Modal genérico
+      function setupModal(modalId){
+        const modal = document.getElementById(modalId);
+        if(!modal) return;
+        const overlay = modal.querySelector('#generic-modal-overlay');
+        const panel = modal.querySelector('#generic-modal-panel');
+        const closeBtn = modal.querySelector('.modal-close-btn');
+
+        const open = (title, descHTML, extraHTML='') => {
+          $('#modal-title').textContent = title;
+          $('#modal-description').innerHTML = descHTML;
+          const extra = $('#modal-extra');
+          if(extraHTML){
+            extra.classList.remove('hidden');
+            extra.innerHTML = extraHTML;
+          } else {
+            extra.classList.add('hidden');
+          }
+          modal.classList.remove('hidden'); modal.classList.add('flex');
+          anime({ targets: overlay, opacity:[0,1], duration:300 });
+          anime({ targets: panel, opacity:[0,1], scale:[.95,1], translateY:[20,0], duration:300, easing:'easeOutCubic' });
+        };
+        const close = () => {
+          anime({ targets: panel, opacity:0, scale:.95, translateY:20, duration:200, easing:'easeInCubic',
+            complete:()=>modal.classList.add('hidden')});
+          anime({ targets: overlay, opacity:0, duration:200 });
+        };
+        closeBtn.addEventListener('click', close);
+        overlay.addEventListener('click', close);
+        return { open, close };
+      }
+      const modal = setupModal('generic-modal');
+
+      // Render secciones
+      function fillSections(){
+        // Topbar con controles didácticos
+        const didacticToggle = `
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <span class="info-badge">Vista Inversor</span>
+              <span class="info-badge">Cataluña/Barcelona/Empordà/Cerdanya</span>
+            </div>
+            <label class="flex items-center gap-2 text-sm text-slate-600">
+              <input type="checkbox" id="didactic-toggle" ${state.didacticMode ? 'checked':''}/>
+              Modo didáctico (explicaciones)
+            </label>
+          </div>`;
+
+        // RESUMEN EJECUTIVO
+        $('#resumen').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Resumen Ejecutivo</h2>
+            <p class="mt-2 text-lg text-gray-600">
+              Pragma es una plataforma DaaS (Documentation as a Service) para el sector AEC que automatiza documentación municipal, reduce tiempos, y fortalece el cumplimiento normativo ${gloss('RGPD', 'Reglamento General de Protección de Datos')}. Enfocado inicialmente en Cataluña (Barcelona, Empordà, Cerdanya) con expansión nacional por fases.
+            </p>
+          </header>
+          ${didacticToggle}
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 animated-content">
+            <div class="card card-hover p-8 xl:col-span-3 bg-fuchsia-50">
+              <div class="flex items-start">
+                <div class="bg-fuchsia-200 p-4 rounded-xl mr-6">🛡️</div>
+                <div>
+                  <h3 class="text-xl font-semibold mb-2 text-gray-900">Tesis de Inversión</h3>
+                  <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li>Dolor claro y frecuente: la tramitación y documentación “menor” consume horas facturables y genera riesgo de rechazo.</li>
+                    <li>Propuesta diferencial: “Escudo Normativo Activo” (human-in-the-loop) + “Registro de Trazabilidad Inmutable”.</li>
+                    <li>Modelo combinado ${gloss('SaaS','Software como Servicio')}/${gloss('DaaS','Documentation as a Service')} por créditos, con opción de tarifas planas verticalizadas.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-hover p-6">
+              <h3 class="text-lg font-semibold mb-1">Mercado España</h3>
+              <p class="text-3xl font-extrabold text-fuchsia-700">
+                ${state.companiesES_CNAE7111.toLocaleString('es-ES')}
+              </p>
+              <p class="text-sm text-slate-600">Empresas del sector “Servicios técnicos de arquitectura” (CNAE 7111)</p>
+              <p class="text-xs text-slate-500 mt-2">Fuente: eInforma (2023)</p>
+            </div>
+
+            <div class="card card-hover p-6">
+              <h3 class="text-lg font-semibold mb-1">Foco Cataluña</h3>
+              <p class="text-3xl font-extrabold text-fuchsia-700">
+                ${(state.catalunaFocusShare*100).toFixed(1)}%
+              </p>
+              <p class="text-sm text-slate-600">Peso aproximado por facturación sectorial</p>
+              <p class="text-xs text-slate-500 mt-2">Fuente: eInforma (Distribución geográfica)</p>
+            </div>
+
+            <div class="card card-hover p-6">
+              <h3 class="text-lg font-semibold mb-1">Punto de Equilibrio</h3>
+              <p class="text-3xl font-extrabold text-fuchsia-700" id="resumen-be-month">—</p>
+              <p class="text-sm text-slate-600">Mes estimado con supuestos conservadores</p>
+            </div>
+
+            <div class="card card-hover p-6 xl:col-span-3">
+              <h3 class="text-lg font-semibold mb-3">Propuesta de Valor</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                ${[
+                  {icon:'⚡',title:'Velocidad',desc:'Reducción de tiempo en documentación repetitiva y validaciones.'},
+                  {icon:'🛡️',title:'Cumplimiento',desc:'Trazabilidad y vigilancia normativa con experto “human-in-the-loop”.'},
+                  {icon:'📊',title:'Control',desc:'Analíticas y estandarización para mejorar márgenes del estudio.'},
+                ].map(x=>`
+                  <div class="bg-slate-100 p-5 rounded-xl">
+                    <div class="text-2xl mb-2">${x.icon}</div>
+                    <div class="font-semibold">${x.title}</div>
+                    <div class="text-sm text-slate-600">${x.desc}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // PRODUCTO
+        $('#producto').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Producto y Visión Tecnológica</h2>
+            <p class="mt-2 text-lg text-gray-600">
+              Ecosistema que potencia a los profesionales AEC sin sustituir su criterio. Click para ver fichas.
+            </p>
+          </header>
+          <div class="space-y-8 animated-content">
+            <div class="card p-8">
+              <h3 class="text-2xl font-bold text-gray-800 mb-6">Flujo de Trabajo</h3>
+              <div id="workflow-visual" class="relative min-h-[150px]">
+                <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-4">
+                  ${[
+                    {icon:'📝',label:'1. Datos del cliente/obra'},
+                    {icon:'⚙️',label:'2. Motor Pragma'},
+                    {icon:'🔍',label:'3. Validación experta'},
+                    {icon:'📄',label:'4. Entrega y trazabilidad'}
+                  ].map(step=>`
+                    <div class="workflow-step flex-1 flex flex-col items-center text-center transition-all duration-300">
+                      <div class="bg-slate-100 text-3xl w-20 h-20 rounded-full flex items-center justify-center border-2 border-transparent">${step.icon}</div>
+                      <p class="mt-2 font-semibold text-sm text-slate-600">${step.label}</p>
+                    </div>
+                  `).join('<div class="hidden md:block text-slate-300 text-2xl font-light">→</div>')}
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div class="card p-8 bg-fuchsia-50 clickable-pulse"
+                   data-open-modal='{"title":"Escudo Normativo Activo (ENA)","desc":"Vigilancia continua de boletines y fuentes oficiales. Un arquitecto documentalista interpreta y codifica cambios en <strong>&lt;48h hábiles</strong>. Garantiza cumplimiento y reduce rechazos.","extra":"<strong>Beneficio</strong>: Riesgo normativo mitigado con respaldo humano y trazabilidad."}'>
+                <h3 class="text-2xl font-bold text-gray-800 mb-1">Escudo Normativo Activo</h3>
+                <p class="text-sm text-slate-600">“Human-in-the-loop” con SLA de actualización.</p>
+              </div>
+
+              <div class="card p-8 bg-violet-50 clickable-pulse"
+                   data-open-modal='{"title":"Registro de Trazabilidad Inmutable (RTI)","desc":"Sellado temporal de acciones, versiones y validaciones por expediente. Evidencia objetiva en caso de auditoría o incidencia.","extra":"<strong>Beneficio</strong>: Seguridad jurídica y confianza profesional."}'>
+                <h3 class="text-2xl font-bold text-gray-800 mb-1">Registro de Trazabilidad Inmutable</h3>
+                <p class="text-sm text-slate-600">Auditable y alineado con RGPD / LOPDGDD.</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // MERCADO
+        $('#mercado').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Mercado y Competencia</h2>
+            <p class="mt-2 text-lg text-gray-600">
+              Mercado servible con foco inicial en Cataluña. Ajusta el ARPA para ver el ${gloss('TAM','Tamaño Total de Mercado')}, ${gloss('SAM','Mercado Servible')} y ${gloss('SOM','Mercado Obtenible')}.
+            </p>
+          </header>
+
+          <div class="space-y-12 animated-content">
+            <div class="card p-8">
+              <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <div class="lg:col-span-3">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                    <div class="bg-slate-100 p-6 rounded-xl">
+                      <p class="text-lg font-medium">TAM (España)</p>
+                      <p id="market-tam" class="text-4xl font-extrabold text-fuchsia-700 mt-1">—</p>
+                      <p class="text-sm text-slate-600">${state.companiesES_CNAE7111.toLocaleString('es-ES')} empresas</p>
+                    </div>
+                    <div class="bg-slate-100 p-6 rounded-xl">
+                      <p class="text-lg font-medium">SAM (Cataluña)</p>
+                      <p id="market-sam" class="text-4xl font-extrabold text-fuchsia-700 mt-1">—</p>
+                      <p class="text-sm text-slate-600">~${(state.catalunaFocusShare*100).toFixed(1)}% de TAM</p>
+                    </div>
+                    <div class="bg-slate-100 p-6 rounded-xl">
+                      <p class="text-lg font-medium">SOM (24m)</p>
+                      <p id="market-som" class="text-4xl font-extrabold text-fuchsia-700 mt-1">—</p>
+                      <p class="text-sm text-slate-600">Meta prudente de penetración</p>
+                    </div>
+                  </div>
+                  <div class="mt-6">
+                    <label class="text-sm font-medium">ARPA anual esperado (€/estudio/año)</label>
+                    <input type="range" id="arpa-range" min="600" max="2400" step="100" value="${state.avgARPAyear}" class="w-full mt-2">
+                    <div class="flex justify-between text-xs text-slate-600">
+                      <span>€600</span><span id="arpa-value" class="font-semibold text-fuchsia-700">€${state.avgARPAyear}</span><span>€2400</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">Nota: ARPA = Ingreso medio anual por cuenta (${gloss('ARPA','Average Revenue per Account')}).</p>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-1">
+                  <div class="h-64 relative"><canvas id="marketPie"></canvas></div>
+                  <p class="text-xs text-slate-500 mt-2">Distribución por CCAA (aprox. por facturación sectorial).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card p-8">
+              <h3 class="text-xl font-semibold mb-4">DAFO resumido</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${[
+                  {title:'Fortalezas', color:'green', items:['Nicho claro','Cumplimiento como valor','Modelo flexible (créditos)','Time-to-value rápido']},
+                  {title:'Oportunidades', color:'sky', items:['Digitalización creciente','Fragmentación del mercado','Expansión por módulos','Efecto red local']},
+                  {title:'Debilidades', color:'amber', items:['Desconocimiento inicial','Proceso humano en ENA']},
+                  {title:'Amenazas', color:'red', items:['Inercia sectorial','Copias sin ENA','Cambio regulatorio adverso']}
+                ].map(c=>`
+                  <div class="card dafo-card flex flex-col bg-${c.color}-50 border-${c.color}-200 p-6">
+                    <h4 class="text-xl font-bold text-${c.color}-800 mb-3">${c.title}</h4>
+                    <ul class="text-sm text-gray-700 space-y-2">
+                      ${c.items.map(i=>`<li class="flex"><span class="text-${c.color}-500 mr-2">◆</span>${i}</li>`).join('')}
+                    </ul>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // ROADMAP
+        $('#roadmap').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Hoja de Ruta (0–24 meses)</h2>
+            <p class="mt-2 text-lg text-gray-600">Fases paralelas de producto, normativa y crecimiento. Click en cada hito.</p>
+          </header>
+          <div class="animated-content">
+            <div class="card p-8">
+              <div class="relative border-l-2 border-fuchsia-200 ml-4">
+                ${[
+                  {time:'Fase 1 (0–6m)', items:[
+                    {icon:'🚀',title:'MVP Barcelona (obra menor/assabentat)',desc:'Validación con 10–15 “Pioneers” y circuito completo.'},
+                    {icon:'🔐',title:'RTI y RGPD',desc:'Trazabilidad, roles y privacidad.'},
+                    {icon:'📍',title:'Catálogo 20+ municipios Cataluña',desc:'Normalización y plantillas por municipio.'}
+                  ]},
+                  {time:'Fase 2 (7–12m)', items:[
+                    {icon:'🧩',title:'Módulo Anexos',desc:'Cálculos y justificantes repetitivos.'},
+                    {icon:'🔗',title:'Conector Catastro/API',desc:'Autocompletado de datos.'},
+                    {icon:'🏙️',title:'Ampliar a Madrid',desc:'Repetir método normativo.'}
+                  ]},
+                  {time:'Fase 3 (13–18m)', items:[
+                    {icon:'📊',title:'Analytics cliente',desc:'Tiempos, costes, embudos.'},
+                    {icon:'🏗️',title:'Generador de Pliegos (beta 1)',desc:'Verticalización rentable.'},
+                    {icon:'🌍',title:'Expansión: Valencia/Andalucía',desc:'Cobertura nacional.'}
+                  ]},
+                  {time:'Fase 4 (19–24m)', items:[
+                    {icon:'⚙️',title:'Personalización avanzada',desc:'Plantillas marca cliente.'},
+                    {icon:'🧠',title:'I+D backend propietario',desc:'Eficiencia y control.'},
+                    {icon:'⚖️',title:'Explorar sector legal',desc:'Reutilización tecnológica.'}
+                  ]}
+                ].map(phase=>`
+                  <div class="mb-10">
+                    <h4 class="font-bold text-xl text-fuchsia-800 mb-3 ml-8">${phase.time}</h4>
+                    ${phase.items.map(item=>`
+                      <div class="timeline-item mb-2 ml-10 p-3 rounded-lg"
+                        data-open-modal='{"title":"${item.title}","desc":"${item.desc}","extra":""}'>
+                        <span class="timeline-icon absolute -left-5 flex items-center justify-center w-10 h-10 bg-fuchsia-200 text-xl rounded-full ring-8 ring-white">${item.icon}</span>
+                        <div>
+                          <h5 class="font-medium text-gray-800">${item.title}</h5>
+                          <p class="text-sm text-gray-600">${item.desc}</p>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // PRECIOS + CALCULADORA con protección anti-pérdidas
+        $('#precios').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Precios y Calculadora de Rentabilidad</h2>
+            <p class="mt-2 text-lg text-gray-600">
+              Modelo por créditos con opción de tarifas planas. La calculadora protege la sostenibilidad:
+              si una combinación lleva a margen neto ≤ 0, sugerimos <strong>Plan Personalizado</strong> y contacto directo.
+            </p>
+          </header>
+
+          <div class="space-y-12 animated-content">
+            <div class="card p-8">
+              <div class="border-b border-gray-200 mb-6">
+                <nav id="pricing-tabs" class="-mb-px flex space-x-6 overflow-x-auto" aria-label="Tabs">
+                  <button data-tab="suscripcion" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-fuchsia-600 border-fuchsia-500">Suscripción por Créditos</button>
+                  <button data-tab="payg" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 border-transparent hover:text-gray-700 hover:border-gray-300">Créditos Sueltos</button>
+                  <button data-tab="plana" class="tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 border-transparent hover:text-gray-700 hover:border-gray-300">Tarifas Planas</button>
+                </nav>
+              </div>
+
+              <div id="tab-content-suscripcion" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                  ${[
+                    {name:'Starter',price:109,credits:3,desc:'Autónomos (arranque)'},
+                    {name:'Profesional',price:179,credits:7,desc:'Estudios 1–3 pax',popular:true},
+                    {name:'Avanzado',price:349,credits:15,desc:'Estudios en crecimiento'},
+                    {name:'Estudio',price:629,credits:30,desc:'Equipos con volumen'}
+                  ].map(p=>`
+                    <div class="border p-6 rounded-lg relative ${p.popular?'border-2 border-fuchsia-600':''}">
+                      ${p.popular?'<div class="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 bg-fuchsia-600 text-white text-xs font-bold px-3 py-1 rounded-full">POPULAR</div>':''}
+                      <h4 class="text-xl font-bold">${p.name}</h4>
+                      <div class="my-4 flex justify-center items-baseline">
+                        <span class="text-5xl font-bold ${p.popular?'text-fuchsia-600':''}">€${p.price}</span>
+                        <span class="text-gray-500 ml-1">/mes</span>
+                      </div>
+                      <p class="text-sm font-semibold text-fuchsia-800 bg-fuchsia-100 py-1 px-2 rounded-md inline-block">${p.credits} créditos/mes</p>
+                      <p class="text-xs text-gray-600 mt-3">${p.desc}</p>
+                    </div>
+                  `).join('')}
+                </div>
+                <p class="text-center text-xs text-gray-600 mt-6">Pago anual: hasta -25%. Acumulación de créditos por 1 mes. <span class="text-slate-400">*</span></p>
+              </div>
+
+              <div id="tab-content-payg" class="tab-content hidden">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                  ${[{credits:1,price:59},{credits:3,price:165},{credits:5,price:269}].map(p=>`
+                    <div class="border p-6 rounded-lg">
+                      <h4>${p.credits} Crédito${p.credits>1?'s':''}</h4>
+                      <p class="text-4xl font-bold my-2">€${p.price}</p>
+                      <p class="text-sm text-gray-500">€${(p.price/p.credits).toFixed(2)}/crédito</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div id="tab-content-plana" class="tab-content hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                  ${[
+                    {name:'Obra Menor Ilimitado',price:1800},
+                    {name:'Reforma Ilimitado',price:3800},
+                    {name:'Obra Nueva Ilimitado',price:5400},
+                    {name:'Todo Ilimitado',price:8600,popular:true}
+                  ].map(p=>`
+                    <div class="border p-4 rounded-lg ${p.popular?'border-2 border-fuchsia-600':''}">
+                      <h4 class="font-bold h-10 flex items-center justify-center">${p.name}</h4>
+                      <p class="text-3xl font-bold my-1 ${p.popular?'text-fuchsia-600':''}">€${p.price.toLocaleString('es-ES')}</p>
+                      <p class="text-gray-500 text-sm">/año</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="card p-8">
+              <h3 class="text-2xl font-semibold mb-6">Calculadora de Plan (protección anti-pérdidas)</h3>
+              <p class="text-sm text-gray-600 mb-6 max-w-2xl">
+                Introduce tu volumen anual. Si el resultado nos sitúa en margen neto ≤ 0, sugerimos un <strong>Plan Personalizado</strong> con asesoramiento y adaptación.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-6 mb-8">
+                <div>
+                  <label for="calc-menores" class="text-sm font-medium">Nº Obras Menores/año:</label>
+                  <input type="number" id="calc-menores" class="mt-1 w-full p-2 border rounded-md" value="12" min="0" max="500">
+                </div>
+                <div>
+                  <label for="calc-reformas" class="text-sm font-medium">Nº Reformas/año:</label>
+                  <input type="number" id="calc-reformas" class="mt-1 w-full p-2 border rounded-md" value="6" min="0" max="300">
+                </div>
+                <div>
+                  <label for="calc-nuevas" class="text-sm font-medium">Nº Obras Nuevas/año:</label>
+                  <input type="number" id="calc-nuevas" class="mt-1 w-full p-2 border rounded-md" value="2" min="0" max="50">
+                </div>
+              </div>
+
+              <div id="calc-results" class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center"></div>
+
+              <div id="calc-warning" class="hidden mt-6 p-4 border border-amber-300 bg-amber-50 rounded-lg">
+                <div class="font-semibold text-amber-800 mb-1">Recomendación: Plan Personalizado</div>
+                <p class="text-sm text-amber-700">
+                  Tu combinación de volumen/precio necesita un plan a medida para asegurar márgenes positivos y servicio óptimo. Escríbenos:
+                </p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <a href="mailto:albertgraulaboral@gmail.com" class="px-3 py-2 bg-slate-100 rounded hover:bg-slate-200">📧 Email</a>
+                  <a href="https://wa.me/34633243322" target="_blank" class="px-3 py-2 bg-green-100 rounded text-green-800 hover:bg-green-200">💬 WhatsApp</a>
+                </div>
+                <p class="text-xs text-slate-500 mt-3">La calculadora limita valores extremos y aplica topes (*) para evitar escenarios no sostenibles.</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // FINANZAS E INDICADORES (incluye BE y MRR)
+        $('#gastos-proyecciones').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Finanzas e Indicadores</h2>
+            <p class="mt-2 text-lg text-gray-600">
+              Estructura de costes realista (incluye CEO a 1.700€ netos/mes), crecimiento prudente de MRR y análisis de punto de equilibrio ${gloss('EBITDA','Beneficio antes de intereses, impuestos, depreciaciones y amortizaciones')}.
+            </p>
+          </header>
+
+          <div class="space-y-12 animated-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div class="card p-8">
+                <h3 class="text-2xl font-semibold mb-6">OPEX mensual (Año 1 vs Año 2)</h3>
+                <div class="h-80 relative"><canvas id="opexChart"></canvas></div>
+                <p class="text-xs text-slate-500 mt-2">Incluye coste total del CEO (salario + SS empresarial estimada).</p>
+              </div>
+              <div class="card p-8">
+                <h3 class="text-2xl font-semibold mb-6">Punto de Equilibrio (Break-even)</h3>
+                <div class="h-80 relative"><canvas id="breakEvenChart"></canvas></div>
+                <p class="text-xs text-slate-500 mt-2">Proyección mensual a 24m con coste variable del ${Math.round(state.variableCostRate*100)}%.</p>
+              </div>
+            </div>
+
+            <div class="card p-8">
+              <h3 class="text-2xl font-semibold mb-6">MRR proyectado (24 meses)</h3>
+              <div class="h-96 relative"><canvas id="mrrChart"></canvas></div>
+              <p class="text-xs text-slate-500 mt-2">Curva prudente: crece hasta ~€8.3k MRR en M24 (ARR ≈ 100k€).</p>
+            </div>
+
+            <div class="card p-8">
+              <h3 class="text-2xl font-semibold mb-4">Unit Economics (modo didáctico)</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-slate-100 p-6 rounded-xl">
+                  <div class="text-sm text-slate-600">ARPA mensual</div>
+                  <div id="ue-arpa" class="text-3xl font-bold text-fuchsia-700">—</div>
+                </div>
+                <div class="bg-slate-100 p-6 rounded-xl">
+                  <div class="text-sm text-slate-600">${gloss('CAC','Coste de Adquisición de Cliente')} (est.)</div>
+                  <div id="ue-cac" class="text-3xl font-bold text-fuchsia-700">€160</div>
+                </div>
+                <div class="bg-slate-100 p-6 rounded-xl">
+                  <div class="text-sm text-slate-600">${gloss('LTV','Valor de Vida del Cliente')} (est.)</div>
+                  <div id="ue-ltv" class="text-3xl font-bold text-fuchsia-700">—</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 mt-3">Notas: estimaciones base para fase inicial; se recalibran con datos reales de cohortes.</p>
+            </div>
+          </div>
+        `;
+
+        // OPERATIVO
+        $('#operativo').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Modelo Operativo</h2>
+            <p class="mt-2 text-lg text-gray-600">
+              Arquitectura “lean” con enfoque en orquestación, seguridad y reemplazo rápido de proveedores.
+            </p>
+          </header>
+          <div class="space-y-8 animated-content">
+            <div class="card p-8">
+              <h3 class="text-2xl font-semibold mb-4 text-fuchsia-800">Stack y roles</h3>
+              <p class="text-gray-600 mb-6">Haz clic para ver aportación.</p>
+              <div class="flex flex-wrap gap-3 text-sm">
+                ${[
+                  {name:'n8n Cloud',desc:'Orquestación low-code y lógica de negocio.',extra:'Permite velocidad y sustitución rápida.'},
+                  {name:'Stripe',desc:'Suscripciones y cobros.',extra:'Automatiza billing y evita fricción.'},
+                  {name:'Supabase',desc:'DB PostgreSQL + Auth.',extra:'Persistencia segura + roles.'},
+                  {name:'Crisp.chat',desc:'Soporte cliente multicanal.',extra:'SLA de respuesta y satisfacción.'},
+                  {name:'Tally.so',desc:'Formularios y intake.',extra:'Entrada de datos sin fricción.'},
+                  {name:'RTI',desc:'Registro de trazabilidad.',extra:'Evidencias auditables.'}
+                ].map(t=>`
+                  <div class="clickable-pulse bg-fuchsia-100 text-fuchsia-800 font-medium px-4 py-2 rounded-full"
+                       data-open-modal='{"title":"${t.name}","desc":"${t.desc}","extra":"${t.extra}"}'>${t.name}</div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="card p-8">
+              <h3 class="text-2xl font-semibold mb-4">Cumplimiento y privacidad</h3>
+              <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
+                <li>RGPD/LOPDGDD: privacidad por diseño, minimización de datos, registro de accesos.</li>
+                <li>RTI para defensa profesional: pruebas objetivas de versiones y validaciones.</li>
+                <li>Política de retención y supresión de datos por expediente.</li>
+              </ul>
+            </div>
+          </div>
+        `;
+
+        // LEGAL Y ETAPAS (Nueva ficha interactiva)
+        $('#legal').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Legal y Etapas</h2>
+            <p class="mt-2 text-lg text-gray-600">
+              Marco legal aplicable y secuencia de etapas. Interactivo y coherente con el resto del plan.
+            </p>
+          </header>
+
+          <div class="card p-8">
+            <div class="border-b border-gray-200 mb-6">
+              <nav id="legal-tabs" class="-mb-px flex space-x-6 overflow-x-auto" aria-label="Tabs">
+                <button data-tab="legal" class="ltab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-fuchsia-600 border-fuchsia-500">Apartado Legal</button>
+                <button data-tab="etapas" class="ltab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 border-transparent hover:text-gray-700 hover:border-gray-300">Etapas</button>
+              </nav>
+            </div>
+
+            <div id="legal-content-legal" class="lcontent">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${[
+                  {icon:'📜',title:'Términos del Servicio',desc:'Cobertura de responsabilidades, limitaciones y uso correcto.'},
+                  {icon:'🔒',title:'Política de Privacidad',desc:'Tratamiento de datos conforme RGPD y LOPDGDD.'},
+                  {icon:'🤝',title:'Acuerdos NDA',desc:'Confidencialidad con partners y clientes.'},
+                  {icon:'🧾',title:'Contrato de Encargo',desc:'Procesamiento de datos por cuenta del cliente.'},
+                  {icon:'🏛️',title:'Propiedad Intelectual',desc:'Licencias de uso y titularidad de outputs.'},
+                  {icon:'🛡️',title:'Seguro RC Profesional',desc:'Cobertura por errores y omisiones documentales.'},
+                ].map(x=>`
+                  <div class="bg-slate-100 p-5 rounded-xl clickable-pulse"
+                       data-open-modal='{"title":"${x.title}","desc":"${x.desc}","extra":""}'>
+                    <div class="flex items-center gap-3">
+                      <div class="text-2xl">${x.icon}</div>
+                      <div class="font-semibold">${x.title}</div>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-600">${x.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+              <p class="mt-4 text-xs text-slate-500">Notas: documentación jurídica estándar; se ajusta por segmento y jurisdicción municipal/autonómica.</p>
+            </div>
+
+            <div id="legal-content-etapas" class="lcontent hidden">
+              <div class="relative border-l-2 border-fuchsia-200 ml-4">
+                ${[
+                  {icon:'🏁',title:'Constitución / Alta',desc:'Forma societaria, alta IAE/IVA, banco y certificaciones.'},
+                  {icon:'🧩',title:'Políticas y Términos',desc:'TOS, privacidad, cookies y contratos de encargo.'},
+                  {icon:'🔐',title:'RGPD/LOPDGDD',desc:'Registro de actividades, DPA, análisis de riesgos y EIPD si aplica.'},
+                  {icon:'📑',title:'RTI y Evidencias',desc:'Procedimientos de versionado, firmas y sellado temporal.'},
+                  {icon:'🧠',title:'Formación Interna',desc:'Protocolos de seguridad, acceso y retención.'},
+                  {icon:'🧪',title:'Pilotos y Auditoría',desc:'Pilotos con “Pioneers”, revisión legal y ajustes.'},
+                ].map((it,i)=>`
+                  <div class="timeline-item mb-3 ml-10 p-3 rounded-lg"
+                       data-open-modal='{"title":"${it.title}","desc":"${it.desc}","extra":""}'>
+                    <span class="timeline-icon absolute -left-5 flex items-center justify-center w-10 h-10 bg-fuchsia-200 text-xl rounded-full ring-8 ring-white">${it.icon}</span>
+                    <div>
+                      <h5 class="font-medium text-gray-800">${i+1}. ${it.title}</h5>
+                      <p class="text-sm text-gray-600">${it.desc}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // EQUIPO Y GOBIERNO
+        $('#equipo').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Equipo y Gobierno</h2>
+            <p class="mt-2 text-lg text-gray-600">
+              Estructura mínima eficiente y escalable por hitos de MRR. Retribución del CEO alineada a etapas.
+            </p>
+          </header>
+
+          <div class="space-y-12 animated-content">
+            <div class="card p-8 text-center">
+              <img src="https://placehold.co/120x120/f3e8ff/8b5cf6?text=AG" alt="Albert Grau Garcia" class="w-28 h-28 rounded-full mx-auto mb-4 border-4 border-white shadow-lg">
+              <h3 class="text-2xl font-bold">Albert Grau Garcia</h3>
+              <p class="font-semibold text-fuchsia-700">Fundador & CEO</p>
+              <div class="mt-3 text-sm text-slate-600 max-w-2xl mx-auto">
+                CEO con salario de referencia: <span class="font-semibold">1.700€ netos/mes</span> (24 meses).
+                Bruto anual estimado: <span class="font-semibold">€${state.ceoGrossAnnual.toLocaleString('es-ES')}</span> (aprox.) + SS empresarial.
+                <span class="tag bg-fuchsia-100 text-fuchsia-800 ml-2">Coste total empresa: €${state.ceoEmployerTotalMonthly.toLocaleString('es-ES')}/mes aprox.</span>
+              </div>
+            </div>
+
+            <div class="card p-8">
+              <h3 class="text-2xl font-semibold mb-6 text-fuchsia-800">Contratación por hitos</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                ${[
+                  {icon:'💡',title:'Virtual / Freelance',mrr:'0€',desc:'n8n & Arquitecto Documentalista (part-time).'},
+                  {icon:'📈',title:'Éxito Cliente',mrr:'10k€',desc:'CS manager para onboarding y soporte.'},
+                  {icon:'🎯',title:'Growth',mrr:'18k€',desc:'Growth manager para performance y contenidos.'},
+                  {icon:'🔧',title:'Desarrollador',mrr:'25k€',desc:'Internalizar para acelerar módulos y conectores.'}
+                ].map(item=>`
+                  <div class="bg-fuchsia-50 p-6 rounded-lg border border-fuchsia-100">
+                    <div class="text-4xl mb-2">${item.icon}</div>
+                    <h4 class="font-bold">${item.title}</h4>
+                    <p class="text-xs font-semibold text-fuchsia-600 my-1">MRR objetivo: ${item.mrr}</p>
+                    <p class="text-sm text-gray-600 mt-1">${item.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // RIESGOS
+        $('#riesgos').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Gestión de Riesgos</h2>
+            <p class="mt-2 text-lg text-gray-600">Marco de mitigación con responsables y planes de contingencia.</p>
+          </header>
+          <div class="space-y-4 animated-content" id="risk-accordion">
+            ${[
+              {title:'Técnico/Producto',exp:'Media',color:'amber',items:[
+                {r:'Dependencia de terceros (APIs).',m:'Diseño agnóstico + Hot Swap <24h a proveedor secundario.'}
+              ]},
+              {title:'Mercado/Adopción',exp:'Alta',color:'red',items:[
+                {r:'Inercia y baja digitalización.',m:'Pruebas de ROI, pricing flexible y pilotos gratuitos limitados.'}
+              ]},
+              {title:'Operativo/Equipo',exp:'Media',color:'amber',items:[
+                {r:'Dependencia del fundador.',m:'Manual operativo, advisors y delegación progresiva.'}
+              ]},
+              {title:'Legal/Responsabilidad',exp:'Baja',color:'green',items:[
+                {r:'Error en documento.',m:'RTI + Términos + Seguro RC Profesional.'}
+              ]},
+            ].map(group=>`
+              <div class="card risk-card">
+                <div class="p-6 flex justify-between items-center cursor-pointer">
+                  <h3 class="text-lg font-semibold">${group.title} <span class="text-sm font-medium text-${group.color}-600">(Exposición: ${group.exp})</span></h3>
+                  <div class="risk-arrow text-gray-500"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg></div>
+                </div>
+                <div class="risk-details bg-${group.color}-50/50 border-t border-${group.color}-200">
+                  <ul class="list-disc list-inside p-6 space-y-3 text-sm text-gray-700">
+                    ${group.items.map(it=>`
+                      <li><strong>Riesgo:</strong> ${it.r}<br/><strong>Mitigación:</strong> ${it.m}</li>
+                    `).join('')}
+                  </ul>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        // FUENTES Y METODOLOGÍA (con enlaces verificados)
+        $('#fuentes').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Fuentes y Metodología</h2>
+            <p class="mt-2 text-lg text-gray-600">Datos externos usados y supuestos donde no existe estadística directa.</p>
+          </header>
+
+          <div class="space-y-6 animated-content">
+            <div class="card p-8">
+              <h3 class="text-xl font-semibold mb-4">Fuentes utilizadas</h3>
+              <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
+                <li>Empresas CNAE 7111 (Servicios técnicos de arquitectura) y distribución por CCAA: <a href="https://www.einforma.com/informes-sectoriales/cnae-7111-empresas-servicios-tecnicos-de-arquitectura" target="_blank" class="text-fuchsia-700 underline">eInforma</a></li>
+                <li>Ranking sectorial y muestra de empresas: <a href="https://ranking-empresas.eleconomista.es/sector-7111.html" target="_blank" class="text-fuchsia-700 underline">Ranking Empresas – eleconomista.es</a></li>
+                <li>Contexto COAC (institucional): <a href="https://es.wikipedia.org/wiki/Colegio_de_Arquitectos_de_Catalu%C3%B1a" target="_blank" class="text-fuchsia-700 underline">Wikipedia – COAC</a></li>
+              </ul>
+              <p class="text-xs text-slate-500 mt-4">
+                Notas: donde no existen cifras oficiales específicas (p. ej., ARPA de herramienta de documentación por estudio), se utilizan supuestos conservadores basados en prácticas de mercado y validaciones a usuarios “Pioneer”.
+              </p>
+            </div>
+          </div>
+        `;
+
+        // FINANCIACIÓN Y BREAKEVEN (Nuevo bloque final con cálculo íntegro)
+        $('#financiacion').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Financiación y Breakeven</h2>
+            <p class="mt-2 text-lg text-gray-600">
+              Cálculo del capital necesario para alcanzar el BE y sostener operación con colchón razonable.
+            </p>
+          </header>
+
+          <div class="animated-content space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="card p-6 text-center">
+                <p class="text-sm text-slate-600">Capital requerido total</p>
+                <p id="fund-total" class="text-3xl font-extrabold text-fuchsia-700">—</p>
+                <p class="text-xs text-slate-500">Incluye pérdidas pre-BE + colchón + contingencia</p>
+              </div>
+              <div class="card p-6 text-center">
+                <p class="text-sm text-slate-600">Mes de Break-even</p>
+                <p id="fund-be" class="text-3xl font-extrabold text-fuchsia-700">—</p>
+                <p class="text-xs text-slate-500">Con MRR objetivo ajustado</p>
+              </div>
+              <div class="card p-6 text-center">
+                <p class="text-sm text-slate-600">ARR objetivo (24m)</p>
+                <p class="text-3xl font-extrabold text-fuchsia-700">€100.000</p>
+                <p class="text-xs text-slate-500">MRR ≈ €8.3k</p>
+              </div>
+            </div>
+
+            <div class="card p-8">
+              <h3 class="text-xl font-semibold mb-4">Desglose ultra-preciso (hasta BE)</h3>
+              <div id="fund-breakdown" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+              <p class="text-xs text-slate-500 mt-4">Notas: CEO a 1.700€ netos/mes (cálculo aproximado de bruto y coste empresa), coste variable 8% sobre MRR.</p>
+            </div>
+
+            <div class="card p-8">
+              <h3 class="text-xl font-semibold mb-4">Propuesta de mezcla financiera</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-fuchsia-50 p-6 rounded-lg border border-fuchsia-100">
+                  <h4 class="font-bold text-fuchsia-800 mb-2">Equity (Pre-seed)</h4>
+                  <p id="fund-equity" class="text-2xl font-bold text-fuchsia-700">—</p>
+                  <p class="text-xs text-slate-600 mt-1">Cobertura de fase inicial y flexibilidad operativa.</p>
+                </div>
+                <div class="bg-violet-50 p-6 rounded-lg border border-violet-100">
+                  <h4 class="font-bold text-violet-800 mb-2">Crédito Bancario</h4>
+                  <p id="fund-debt" class="text-2xl font-bold text-violet-700">—</p>
+                  <p class="text-xs text-slate-600 mt-1">Instrumento complementario para capital de trabajo.</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-500 mt-4">Ejemplo de reparto sugerido: 60% equity / 40% crédito. Ajustable por condiciones reales.</p>
+            </div>
+          </div>
+        `;
+
+        // CONTACTO
+        $('#contacto').innerHTML = `
+          <header class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900">Contacto</h2>
+            <p class="mt-2 text-lg text-gray-600">Inversores, bancos y business angels: encantados de ampliar detalle o compartir métricas.</p>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 animated-content">
+            <div class="card p-8 text-center flex flex-col justify-center items-center">
+              <img src="https://placehold.co/128x128/f3e8ff/8b5cf6?text=AG" class="w-32 h-32 rounded-full mb-4 border-4 border-white shadow-lg" alt="Foto de perfil">
+              <h3 class="text-2xl font-bold">Albert Grau Garcia</h3>
+              <p class="text-fuchsia-600 font-semibold">Fundador & CEO</p>
+              <div class="mt-6 w-full max-w-xs space-y-3">
+                <a href="mailto:albertgraulaboral@gmail.com" class="block w-full p-3 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">albertgraulaboral@gmail.com</a>
+                <a href="https://wa.me/34633243322" target="_blank" rel="noopener noreferrer" class="block w-full p-3 bg-green-100 hover:bg-green-200 rounded-lg transition-colors font-semibold text-green-800">Contactar por WhatsApp</a>
+                <a href="https://www.linkedin.com/in/albertgraugarcia" target="_blank" rel="noopener noreferrer" class="block w-full p-3 bg-sky-100 hover:bg-sky-200 rounded-lg transition-colors font-semibold text-sky-800">Perfil de LinkedIn</a>
+              </div>
+            </div>
+
+            <div class="card p-8">
+              <h3 class="text-2xl font-bold mb-6">Resumen Inversión</h3>
+              <div class="space-y-4">
+                <div><p class="text-sm text-slate-500">Ronda objetivo</p><p class="font-bold text-2xl text-fuchsia-700">Pre-seed/Seed</p></div>
+                <div><p class="text-sm text-slate-500">Uso de fondos</p><p class="text-sm">Producto (módulos), cobertura normativa, go-to-market y primeras contrataciones focalizadas.</p></div>
+                <div><p class="text-sm text-slate-500">Hitos</p><p class="text-sm">PMF local validado, BE operativo, ARR ~ 100k€ (24m).</p></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Helpers
+      function setActiveSection(sectionId){
+        const sections = document.querySelectorAll('main > section');
+        let sectionFound = sections[0].id;
+        sections.forEach(s=>{ if(s.id === sectionId) sectionFound = sectionId; });
+        mainContent.scrollTop = 0;
+        sections.forEach(s=>{
+          s.style.display = s.id === sectionFound ? 'block' : 'none';
+          s.classList.toggle('active', s.id === sectionFound);
+        });
+        anime({
+          targets: `#${sectionFound} .animated-content > *`,
+          translateY: [20,0], opacity:[0,1],
+          delay: anime.stagger(80,{start:100}), easing:'easeOutExpo', duration:800
+        });
+        sidebarLinks.forEach(link=>{
+          const isTarget = link.dataset.section === sectionFound;
+          link.classList.toggle('active', isTarget);
+          link.classList.toggle('bg-fuchsia-100', isTarget);
+          link.classList.toggle('text-fuchsia-800', isTarget);
+        });
+        if(initializers[sectionFound] && !initializers[sectionFound].hasRun){
+          initializers[sectionFound].func();
+          initializers[sectionFound].hasRun = true;
+        }
+      }
+
+      function registerInitializer(id, func){ initializers[id] = { func, hasRun:false }; }
+
+      function computeBreakEvenMonth(){
+        const mrr = state.mrr;
+        const opexM1 = Object.values(state.opexY1).reduce((a,b)=>a+b,0);
+        const opexM2 = Object.values(state.opexY2).reduce((a,b)=>a+b,0);
+        for(let i=0;i<mrr.length;i++){
+          const opex = (i<12) ? opexM1 : opexM2;
+          const varCost = mrr[i] * state.variableCostRate;
+          const e = mrr[i] - (opex + varCost);
+          if(e>=0) return i+1;
+        }
+        return null;
+      }
+
+      // Inicializadores
+      registerInitializer('resumen', () => {
+        // Calcular BE a partir de proyección financiera
+        const beMonth = computeBreakEvenMonth();
+        const el = document.getElementById('resumen-be-month');
+        if(el) el.textContent = beMonth ? `Mes ${beMonth}` : '—';
+        // Didactic toggle
+        const did = document.getElementById('didactic-toggle');
+        if(did){
+          did.addEventListener('change', (e)=>{
+            state.didacticMode = !!e.target.checked;
+            document.querySelectorAll('.gloss').forEach(g=>{
+              g.style.borderBottomStyle = state.didacticMode ? 'dotted' : 'none';
+            });
+          });
+        }
+      });
+
+      registerInitializer('producto', () => {
+        // Workflow anim
+        const steps = document.querySelectorAll('.workflow-step');
+        let current = -1;
+        const id = setInterval(()=>{
+          const container = document.getElementById('workflow-visual'); if(!container){ clearInterval(id); return; }
+          current = (current + 1) % steps.length;
+          steps.forEach((st,i)=>{
+            const iconDiv = st.querySelector('div');
+            iconDiv.classList.toggle('bg-fuchsia-200', i===current);
+            iconDiv.classList.toggle('border-fuchsia-500', i===current);
+            iconDiv.classList.toggle('bg-slate-100', i!==current);
+            iconDiv.classList.toggle('border-transparent', i!==current);
+            anime({ targets: iconDiv, scale: i===current ? [1,1.1,1] : 1, duration: 500 });
+          });
+        }, 1800);
+      });
+
+      registerInitializer('mercado', () => {
+        const animateNumber = (id, val, suffix='') => {
+          const el = document.getElementById(id);
+          if(!el) return;
+          const obj = { v:0 };
+          anime({
+            targets: obj, v: val, round:1, easing:'easeOutExpo', duration: 1200,
+            update:()=>{ el.innerHTML = `${obj.v.toLocaleString('es-ES')}${suffix}`; }
+          });
+        };
+
+        function recomputeMarket(){
+          const arpa = parseInt($('#arpa-range').value,10);
+          $('#arpa-value').textContent = `€${arpa}`;
+          const TAM = state.companiesES_CNAE7111 * arpa; // €
+          const SAM = TAM * state.catalunaFocusShare;
+          const SOM = SAM * 0.08; // 8% objetivo 24m prudente
+          animateNumber('market-tam', Math.round(TAM/1e6), ' M€');
+          animateNumber('market-sam', Math.round(SAM/1e6), ' M€');
+          animateNumber('market-som', Math.round(SOM/1e3), ' K€');
+          // UE widgets
+          const arpaMonthly = arpa/12;
+          $('#ue-arpa').textContent = `€${arpaMonthly.toFixed(0)}`;
+          const churn = state.churnMonthly; // 2%/mes
+          const lifeMonths = 1/churn;
+          const ltv = arpaMonthly * lifeMonths;
+          $('#ue-ltv').textContent = `€${Math.round(ltv)}`;
+        }
+
+        // Pie por CCAA
+        const v = state.revenueByCCAA;
+        const labels = ['Madrid','Cataluña','Andalucía','C. Valenciana','Canarias','País Vasco','Resto'];
+        const data = [v.Madrid, v.Cataluna, v.Andalucia, v.CV, v.Canarias, v.PVasco, v.Resto];
+
+        if(charts.marketPie) charts.marketPie.destroy();
+        charts.marketPie = new Chart('marketPie', {
+          type:'doughnut',
+          data:{ labels, datasets:[{ data, backgroundColor:['#a21caf','#c026d3','#d946ef','#e879f9','#f0abfc','#f5d0fe','#e2e8f0'], borderWidth:0, hoverOffset:8 }]},
+          options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:true, position:'bottom' } }, cutout:'60%' }
+        });
+
+        $('#arpa-range').addEventListener('input', recomputeMarket);
+        recomputeMarket();
+      });
+
+      registerInitializer('roadmap', () => {
+        anime({ targets: '.timeline-icon', scale:[0,1], delay: anime.stagger(100,{start:300}), easing:'easeOutElastic(1,.8)' });
+      });
+
+      registerInitializer('precios', () => {
+        const inputs = ['calc-menores','calc-reformas','calc-nuevas'].map(id=>document.getElementById(id));
+        const resultsEl = document.getElementById('calc-results');
+        const warnEl = document.getElementById('calc-warning');
+
+        // Tabs
+        const tabs = document.querySelectorAll('#pricing-tabs .tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab=>{
+          tab.addEventListener('click', ()=>{
+            const target = tab.dataset.tab;
+            tabs.forEach(t=>{
+              const active = (t.dataset.tab===target);
+              t.classList.toggle('text-fuchsia-600', active);
+              t.classList.toggle('border-fuchsia-500', active);
+              t.classList.toggle('text-gray-500', !active);
+              t.classList.toggle('border-transparent', !active);
+            });
+            tabContents.forEach(c=> c.classList.toggle('hidden', !c.id.includes(target)) );
+          });
+        });
+
+        function calculatePlan(){
+          // Topes para evitar extremos
+          inputs.forEach(i=>{
+            const val = Math.max(0, Math.min(parseInt(i.value||0,10), parseInt(i.max,10)));
+            i.value = isFinite(val) ? val : 0;
+          });
+
+          // Créditos por tipo
+          const creditCosts = { menor: 1, reforma: 3, nueva: 5 };
+          // Packs PayG
+          const paygCreditPrices = { 1: 59, 3: 165, 5: 269 };
+          // Planes suscripción (mensual)
+          const plans = [
+            { name:'Starter', monthly:109, discount:0.15, credits:3 },
+            { name:'Profesional', monthly:179, discount:0.20, credits:7 },
+            { name:'Avanzado', monthly:349, discount:0.25, credits:15 },
+            { name:'Estudio', monthly:629, discount:0.25, credits:30 }
+          ];
+          // Tarifas planas anuales
+          const flatRates = [
+            { name:'Plana Obra Menor', cost:1800, type:'menor' },
+            { name:'Plana Reforma', cost:3800, type:'reforma' },
+            { name:'Plana Obra Nueva', cost:5400, type:'nueva' },
+            { name:'Plana Total', cost:8600, type:'total' },
+          ];
+          const VARIABLE_COST_PERCENTAGE = state.variableCostRate; // 8%
+          // OPEX Y1 anual con nuevo CEO
+          const OPEX_Y1 = Object.values(state.opexY1).reduce((a,b)=>a+b,0) * 12; // anual
+          const PROJECTED_CLIENTS_Y1 = 40;
+          const FIXED_COST_PER_CLIENT = OPEX_Y1 / PROJECTED_CLIENTS_Y1;
+
+          // Input
+          const [menores, reformas, nuevas] = inputs.map(i=> parseInt(i.value,10)||0 );
+
+          // Coste PayG
+          let paygCost = 0;
+          paygCost += nuevas * paygCreditPrices[5];
+          paygCost += reformas * paygCreditPrices[3];
+          paygCost += menores * paygCreditPrices[1];
+
+          const allOptions = [{ name:'Créditos Sueltos (PayG)', cost:paygCost, isViable:true }];
+
+          // Total créditos
+          const totalCredits = menores*creditCosts.menor + reformas*creditCosts.reforma + nuevas*creditCosts.nueva;
+
+          // Suscripciones
+          plans.forEach(plan=>{
+            const annualCost = plan.monthly * 12 * (1 - plan.discount);
+            const annualCredits = plan.credits * 12;
+            let extraCost = 0;
+            if(totalCredits > annualCredits){
+              let extra = totalCredits - annualCredits;
+              // Usar packs para extra
+              const pack5 = Math.floor(extra/5); extra -= pack5*5; extraCost += pack5*paygCreditPrices[5];
+              const pack3 = Math.floor(extra/3); extra -= pack3*3; extraCost += pack3*paygCreditPrices[3];
+              extraCost += extra * paygCreditPrices[1];
+            }
+            const finalCost = annualCost + extraCost;
+            const contributionMargin = finalCost * (1 - VARIABLE_COST_PERCENTAGE);
+            const netProfit = contributionMargin - FIXED_COST_PER_CLIENT;
+            allOptions.push({ name:`Suscripción Anual ${plan.name}`, cost:finalCost, isViable: netProfit > 0, netProfit });
+          });
+
+          // Tarifas planas
+          flatRates.forEach(fr=>{
+            let flatCost = fr.cost;
+            if(fr.type==='menor'){ flatCost += reformas*paygCreditPrices[3] + nuevas*paygCreditPrices[5]; }
+            if(fr.type==='reforma'){ flatCost += menores*paygCreditPrices[1] + nuevas*paygCreditPrices[5]; }
+            if(fr.type==='nueva'){ flatCost += menores*paygCreditPrices[1] + reformas*paygCreditPrices[3]; }
+            // 'total' incluye todo
+            const contributionMargin = flatCost * (1 - VARIABLE_COST_PERCENTAGE);
+            const netProfit = contributionMargin - FIXED_COST_PER_CLIENT;
+            allOptions.push({ name: fr.name, cost: flatCost, isViable: netProfit > 0, netProfit });
+          });
+
+          const viable = allOptions.filter(o=>o.isViable);
+          const best = (viable.length>0 ? viable : allOptions)
+            .reduce((a,b)=> a.cost < b.cost ? a : b);
+
+          const contributionMargin = best.cost * (1 - VARIABLE_COST_PERCENTAGE);
+          const netProfit = contributionMargin - FIXED_COST_PER_CLIENT;
+          const savings = paygCost - best.cost;
+
+          // Render
+          const safeNet = netProfit > 0;
+          const content = `
+            <div class="bg-violet-100 p-4 rounded-lg">
+              <p class="text-sm text-slate-600">Plan Recomendado</p>
+              <p class="font-bold text-xl my-1 text-fuchsia-800">${best.name}</p>
+              ${!safeNet ? '<p class="text-xs text-red-700 font-semibold">Necesita ajuste (margen insuficiente)</p>' : ''}
+            </div>
+            <div class="bg-green-100 p-4 rounded-lg">
+              <p class="text-sm text-slate-600">Coste Anual para ti</p>
+              <p class="font-bold text-xl my-1 text-green-800">€${best.cost.toLocaleString('es-ES')}</p>
+              ${savings>0 ? `<p class="text-xs text-green-700 font-semibold">Ahorras €${savings.toLocaleString('es-ES')} vs PayG</p>`:''}
+            </div>
+            <div class="bg-blue-100 p-4 rounded-lg">
+              <p class="text-sm text-slate-600">Beneficio Neto Pragma</p>
+              <p class="font-bold text-xl my-1 ${safeNet?'text-blue-800':'text-blue-800'}">${safeNet? '€'+Math.round(netProfit).toLocaleString('es-ES') : '—'}</p>
+              <p class="text-xs text-slate-500">Se oculta si ≤ 0 para sugerir plan a medida.</p>
+            </div>
+            <div class="bg-slate-100 p-4 rounded-lg">
+              <p class="text-sm text-slate-600">Margen de Contribución</p>
+              <p class="font-bold text-xl my-1 text-slate-800">€${Math.round(contributionMargin).toLocaleString('es-ES')}</p>
+              <p class="text-xs text-slate-500">Tras coste variable del ${(VARIABLE_COST_PERCENTAGE*100).toFixed(0)}%.</p>
+            </div>
+          `;
+          if(resultsEl.innerHTML !== content){
+            resultsEl.innerHTML = content;
+            anime({ targets: '#calc-results > div', opacity:[0,1], translateY:[20,0], delay: anime.stagger(80) });
+          }
+
+          // Mecanismo anti-cero/negativo
+          if(!safeNet){
+            warnEl.classList.remove('hidden');
+          } else {
+            warnEl.classList.add('hidden');
+          }
+        }
+        inputs.forEach(i=> i.addEventListener('input', calculatePlan));
+        calculatePlan();
+      });
+
+      registerInitializer('gastos-proyecciones', () => {
+        const commonOptions = (legend=false, title='') => ({
+          responsive:true, maintainAspectRatio:false,
+          animation:{ duration:1200, easing:'easeOutQuart' },
+          plugins:{
+            legend:{ display:legend, position:'bottom' },
+            title:{ display:!!title, text:title, font:{size:16} },
+            tooltip:{ callbacks:{ label:(ctx)=>`${ctx.dataset.label||ctx.label}: ${ctx.raw.toLocaleString('es-ES')}€` } }
+          }
+        });
+
+        // OPEX
+        const y1 = state.opexY1, y2 = state.opexY2;
+        const labels = ['CEO (total)','Marketing','Talento Externo','Gestoría/Cuotas','Stack','Otros'];
+        const y1data = [y1.ceoTotal,y1.marketing,y1.talentoExterno,y1.gestoriaCuotas,y1.stack,y1.otros];
+        const y2data = [y2.ceoTotal,y2.marketing,y2.talentoExterno,y2.gestoriaCuotas,y2.stack,y2.otros];
+
+        if(charts.opexChart) charts.opexChart.destroy();
+        charts.opexChart = new Chart('opexChart', {
+          type:'bar',
+          data:{
+            labels,
+            datasets:[
+              { label:'Año 1 (€/mes)', data:y1data, backgroundColor:'rgba(192,38,211,0.7)' },
+              { label:'Año 2 (€/mes)', data:y2data, backgroundColor:'rgba(109,40,217,0.6)' },
+            ]
+          },
+          options:{ ...commonOptions(true, 'OPEX mensual (Año 1 vs Año 2)'), scales:{ y:{ beginAtZero:true } } }
+        });
+
+        // MRR y EBITDA mensual (ajustado a ARR ~100k€/24m)
+        const months = Array.from({length:24}, (_,i)=> `M${i+1}`);
+        const mrr = state.mrr.slice();
+
+        const opexM1 = Object.values(state.opexY1).reduce((a,b)=>a+b,0);
+        const opexM2 = Object.values(state.opexY2).reduce((a,b)=>a+b,0);
+
+        const totalCosts = months.map((_,i)=>{
+          const monthIdx = i+1;
+          const opex = monthIdx<=12 ? opexM1 : opexM2;
+          const variable = mrr[i] * state.variableCostRate;
+          return opex + variable;
+        });
+        const ebitda = months.map((_,i)=> Math.round(mrr[i] - totalCosts[i]));
+
+        const beIndex = ebitda.findIndex(v=> v>=0);
+        const beX = beIndex>=0 ? beIndex : null;
+
+        if(charts.mrrChart) charts.mrrChart.destroy();
+        charts.mrrChart = new Chart('mrrChart', {
+          type:'line',
+          data:{ labels:months, datasets:[{ label:'MRR (€)', data:mrr, borderColor:'#c026d3', tension:0.35, fill:true, backgroundColor:'rgba(192,38,211,0.1)'}] },
+          options:{ ...commonOptions(false), scales:{ y:{ beginAtZero:true } } }
+        });
+
+        if(charts.breakEvenChart) charts.breakEvenChart.destroy();
+        charts.breakEvenChart = new Chart('breakEvenChart', {
+          type:'bar',
+          data:{ labels:months, datasets:[{ label:'EBITDA (€)', data:ebitda, backgroundColor: ebitda.map(v=> v<0?'rgba(239,68,68,0.7)':'rgba(34,197,94,0.7)'), borderColor: ebitda.map(v=> v<0?'#ef4444':'#22c55e'), borderWidth:1 }]},
+          options:{
+            ...commonOptions(false),
+            scales:{ y:{ beginAtZero:true } },
+            plugins:{
+              annotation:{
+                annotations: beX!==null ? {
+                  line1:{ type:'line', xMin:beX, xMax:beX, borderColor:'#3b82f6', borderWidth:2, borderDash:[6,6],
+                    label:{ content:`Break-even (Mes ${beX+1})`, enabled:true, position:'start', yAdjust:-20, backgroundColor:'rgba(255,255,255,0.85)' } }
+                } : {}
+              }
+            }
+          }
+        });
+
+        // Llenar BE en resumen
+        const beResumen = document.getElementById('resumen-be-month');
+        if(beResumen) beResumen.textContent = beX!==null ? `Mes ${beX+1}` : '—';
+      });
+
+      registerInitializer('legal', () => {
+        // Tabs legales
+        const tabs = document.querySelectorAll('#legal-tabs .ltab');
+        const contents = document.querySelectorAll('#legal .lcontent');
+        tabs.forEach(t=>{
+          t.addEventListener('click', ()=>{
+            const tgt = t.dataset.tab;
+            tabs.forEach(x=>{
+              const on = x.dataset.tab===tgt;
+              x.classList.toggle('text-fuchsia-600', on);
+              x.classList.toggle('border-fuchsia-500', on);
+              x.classList.toggle('text-gray-500', !on);
+              x.classList.toggle('border-transparent', !on);
+            });
+            contents.forEach(c=> c.classList.toggle('hidden', !c.id.endsWith(tgt)));
+          });
+        });
+      });
+
+      registerInitializer('equipo', () => {});
+      registerInitializer('operativo', () => {});
+      registerInitializer('riesgos', () => {
+        document.querySelectorAll('#risk-accordion .risk-card > div:first-child').forEach(header=>{
+          header.addEventListener('click', ()=> header.parentElement.classList.toggle('open'));
+        });
+      });
+      registerInitializer('fuentes', () => {});
+
+      registerInitializer('financiacion', () => {
+        const months = 24;
+        const mrr = state.mrr.slice();
+        const opexM1 = Object.values(state.opexY1).reduce((a,b)=>a+b,0);
+        const opexM2 = Object.values(state.opexY2).reduce((a,b)=>a+b,0);
+        const ebitda = mrr.map((v,i)=>{
+          const opex = (i<12) ? opexM1 : opexM2;
+          return v - (opex + v*state.variableCostRate);
+        });
+        const beIndex = ebitda.findIndex(x=>x>=0);
+        const beMonth = beIndex>=0 ? beIndex+1 : null;
+
+        // Suma pérdidas hasta BE (solo negativos)
+        let lossesPreBE = 0;
+        const upto = beIndex>=0 ? beIndex : months-1;
+        for(let i=0;i<=upto;i++){ lossesPreBE += Math.min(0, ebitda[i]); }
+        lossesPreBE = Math.abs(Math.round(lossesPreBE));
+
+        // Colchón: 2 meses de OPEX Y2
+        const buffer = Math.round(opexM2 * 2);
+
+        // Contingencia 10%
+        const contingency = Math.round((lossesPreBE + buffer) * 0.10);
+
+        const totalRequired = lossesPreBE + buffer + contingency;
+
+        // Desglose ultra-preciso por partidas (hasta BE)
+        const monthsY1 = Math.min(12, beMonth||24, beMonth?beMonth:24);
+        const monthsY2 = (beMonth||24) - monthsY1;
+
+        function partSum(key){
+          const y1m = state.opexY1[key] || 0;
+          const y2m = state.opexY2[key] || 0;
+          return y1m*monthsY1 + y2m*monthsY2;
+        }
+        const ceoSum = partSum('ceoTotal');
+        const mktSum = partSum('marketing');
+        const extSum = partSum('talentoExterno');
+        const gesSum = partSum('gestoriaCuotas');
+        const stkSum = partSum('stack');
+        const othSum = partSum('otros');
+        const varSum = Math.round(mrr.slice(0, (beMonth||24)).reduce((a,b)=> a + b*state.variableCostRate, 0));
+
+        const breakdown = [
+          {label:'CEO (coste total empresa)', val: ceoSum},
+          {label:'Marketing', val: mktSum},
+          {label:'Talento Externo', val: extSum},
+          {label:'Gestoría/Cuotas', val: gesSum},
+          {label:'Stack', val: stkSum},
+          {label:'Otros', val: othSum},
+          {label:'Coste variable (8%)', val: varSum},
+          {label:'Colchón tesorería (2m OPEX Y2)', val: buffer, accent:true},
+          {label:'Contingencia (10%)', val: contingency, accent:true},
+        ];
+
+        // Render Totales
+        const fundTotal = document.getElementById('fund-total');
+        const fundBe = document.getElementById('fund-be');
+        if(fundTotal) fundTotal.textContent = `€${totalRequired.toLocaleString('es-ES')}`;
+        if(fundBe) fundBe.textContent = beMonth ? `Mes ${beMonth}` : '—';
+
+        const fundBreak = document.getElementById('fund-breakdown');
+        if(fundBreak){
+          fundBreak.innerHTML = breakdown.map(d=>`
+            <div class="bg-slate-100 p-4 rounded-lg border ${d.accent?'border-fuchsia-200 bg-fuchsia-50':''}">
+              <div class="text-sm text-slate-600">${d.label}</div>
+              <div class="text-xl font-bold ${d.accent?'text-fuchsia-700':'text-slate-800'}">€${d.val.toLocaleString('es-ES')}</div>
+            </div>
+          `).join('');
+        }
+
+        // Reparto sugerido 60/40
+        const eq = Math.round(totalRequired * 0.60);
+        const debt = totalRequired - eq;
+        const elEq = document.getElementById('fund-equity');
+        const elDebt = document.getElementById('fund-debt');
+        if(elEq) elEq.textContent = `€${eq.toLocaleString('es-ES')}`;
+        if(elDebt) elDebt.textContent = `€${debt.toLocaleString('es-ES')}`;
+      });
+
+      // Montaje
+      fillSections();
+
+      // Navegación
+      sidebarLinks.forEach(link=>{
+        link.addEventListener('click',(e)=>{
+          e.preventDefault();
+          const id = link.dataset.section;
+          setActiveSection(id);
+          window.history.pushState(null,'',`#${id}`);
+        });
+      });
+
+      // Inicial
+      const initialSection = window.location.hash.substring(1) || 'resumen';
+      setActiveSection(initialSection);
+
+      // Interacciones globales: modal + glosario
+      document.body.addEventListener('click', (e)=>{
+        const trigger = e.target.closest('[data-open-modal]');
+        if(trigger && modal){
+          try{
+            const payload = JSON.parse(trigger.getAttribute('data-open-modal'));
+            modal.open(payload.title || '', payload.desc || '', payload.extra || '');
+          }catch(err){}
+        }
+      });
+      document.body.addEventListener('mouseover', (e)=>{
+        const g = e.target.closest('.gloss');
+        if(g && state.didacticMode){
+          const txt = g.getAttribute('data-gloss') || '';
+          const rect = g.getBoundingClientRect();
+          showTooltip(txt, rect.left + window.scrollX, rect.top + window.scrollY + rect.height);
+        }
+      });
+      document.body.addEventListener('mouseout', (e)=>{
+        if(e.target.closest('.gloss')) hideTooltip();
+      });
+    });
+  </script>
+</body>
+</html>
